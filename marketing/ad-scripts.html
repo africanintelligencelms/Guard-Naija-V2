@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard Naija Ad Scripts</title>
+<meta name="claude:search" content="Production scripts for two video ads selling the Guard Naija public-safety app to Nigerian government decision makers: a 60-second motion graphic ad and a cinematic AI-generated film shot list with ready-to-paste Higgsfield prompts, voiceover and music direction. Laid out as a storyboard with timecodes, on-screen text, voiceover and copy buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production script an editor and a director open on set; clear, fast to scan
+   IDEA the shooting script and storyboard sheet: timecode column, picture, words
+   PICTURE the 60-second runtime as a strip of coloured beats (problem red, law green, product, close)
+   COLOUR white ground, ink, Nigeria green #008751, SOS red #dc2626, night #0b1712 for prompt blocks
+   TYPE Archivo 800 + Inter
+   LAYOUT title + runtime strip on top; tabs-as-anchors; per ad: brief, beat table, cutdowns; prompts as dark cards with Copy */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08110d);--ink:light-dark(#111827,#eef4f0);--soft:light-dark(#4b5563,#a9b8af);--g:#008751;--gl:light-dark(#e6f4ee,#0f2a1e);--red:#dc2626;--rl:light-dark(#fef2f2,#2a1212);--rule:light-dark(#e5e7eb,#1f3329);--night:#0b1712}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+p{margin:0 0 12px;max-width:72ch}
+.top{background:var(--night);color:#eef4f0}
+.top p{color:#c4d3ca}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:#13261d;color:#fff;text-decoration:none;font-weight:600;border:1px solid #1f3a2c}
+.nav a:first-child{background:var(--g);border-color:var(--g)}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;margin-top:22px}
+.strip div{display:grid;place-items:center;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;padding:0 6px}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:#8fa498;margin-top:6px}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0 6px}
+.brief div{background:var(--gl);border-radius:14px;padding:16px}
+.brief b{display:block;font-size:13px;color:var(--g);margin-bottom:4px}
+.brief span{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.tc{font:700 15px Archivo,sans-serif;white-space:nowrap}
+td.os{font-weight:600}
+td.vo{font-style:italic}
+tr.p td.tc{color:var(--red)}
+tr.l td.tc,tr.s td.tc{color:var(--g)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 26px;padding:0;margin:8px 0 0;list-style:none}
+.keys li{padding-left:18px;position:relative;font-size:15px}
+.keys li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--g)}
+.shot{background:var(--night);color:#eef4f0;border-radius:16px;padding:18px;margin-bottom:14px}
+.shot header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.shot h4{font:700 17px Archivo,sans-serif;margin:0;flex:1 1 220px}
+.tag{font-size:13px;background:#13261d;border:1px solid #1f3a2c;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.shot pre{margin:0;white-space:pre-wrap;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d5ece1;background:#0f2219;border-radius:10px;padding:14px;overflow-wrap:anywhere}
+.shot .meta{font-size:14px;color:#a9b8af;margin-top:10px}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--g);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:focus-visible,.nav a:focus-visible{outline:3px solid #4ade80;outline-offset:2px}
+.warn{border-left:4px solid var(--red);background:var(--rl);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.warn ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-style:normal;font-weight:600}.strip div{font-size:0}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Guard Naija ads: two scripts for government buyers</h1>
+    <p style="margin-top:12px">A 60-second motion graphic ad for the briefing room and social, and a 60-second cinematic film built shot by shot in Higgsfield. Both run on the same story beats.</p>
+    <div class="strip" aria-label="Shared 60-second structure">
+      <div style="flex:4;background:#7f1d1d">Hook</div>
+      <div style="flex:16;background:#dc2626">The night</div>
+      <div style="flex:9;background:#006b40">The new law</div>
+      <div style="flex:21;background:#008751">How it works</div>
+      <div style="flex:10;background:#13261d">The ask</div>
+    </div>
+    <div class="legend"><span>0s</span><span>20s</span><span>40s</span><span>60s</span></div>
+    <nav class="nav"><a href="#motion">Ad 1: motion graphic</a><a href="#film">Ad 2: Higgsfield film</a><a href="#rules">Rules for both</a></nav>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What every decision maker must hear</h2>
+    <ul class="keys">
+      <li><b>The cost of the gap:</b> Barkin Ladi, about six hours, 72–106 lives, distress calls unanswered.</li>
+      <li><b>The window:</b> the state police law signed 8 December. States now own their safety, and their results.</li>
+      <li><b>Speed:</b> one-tap SOS with exact GPS, reaching command in minutes.</li>
+      <li><b>Priority:</b> AI triage puts a village under attack above everything else.</li>
+      <li><b>One picture:</b> police, Army liaison and state security on a single live map; nearest unit dispatched.</li>
+      <li><b>Reach:</b> works on low-cost Android phones and weak signal, with an offline queue.</li>
+      <li><b>Early warning:</b> push alerts tell nearby residents to shelter or move.</li>
+      <li><b>Trust:</b> anonymous reporting, and every community served on the same standard.</li>
+      <li><b>Proof:</b> every report timestamped to resolution; response times the state can publish.</li>
+      <li><b>Low risk:</b> a 90-day pilot in Barkin Ladi, then statewide with the new State Police Service.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="motion" style="background:var(--gl)">
+  <div class="wrap">
+    <h2>Ad 1: "Six Hours", 60-second motion graphic</h2>
+    <div class="brief">
+      <div><b>Format</b><span>16:9 master, 1:1 and 9:16 reframes. 60s, 30s and 15s cuts.</span></div>
+      <div><b>Look</b><span>Night black #0b1712, Nigeria green #008751, SOS red #dc2626. Archivo ExtraBold for type, Inter for small text.</span></div>
+      <div><b>Motion</b><span>The clock band is the hero device: it fills red, then the green Guard Naija bar answers it on the same scale. Hard cuts on beats, no flashy transitions.</span></div>
+      <div><b>Sound</b><span>Low pulse and a talking drum that quickens. Silence at 0:15, then a single rising tone into the green section.</span></div>
+    </div>
+    <h3>Beat sheet</h3>
+    <div class="scroll"><table class="stack" id="mg"><thead><tr><th>Time</th><th>Picture and motion</th><th>On screen</th><th>Voiceover</th></tr></thead><tbody></tbody></table></div>
+    <h3>Cutdowns</h3>
+    <div class="scroll"><table class="stack" id="cuts"><thead><tr><th>Cut</th><th>Beats used</th><th>Use it for</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="film">
+  <div class="wrap">
+    <h2>Ad 2: "The Call", cinematic film in Higgsfield</h2>
+    <p>A fictional young woman in a Plateau highland village presses SOS on the night of an attack. We follow her alert to a state police command room, see officers roll out and neighbours warned, and end at dawn with help arriving. The attackers are never shown. Product screens and end card come from Ad 1, so both ads look like one campaign.</p>
+    <div class="brief">
+      <div><b>Hero shots</b><span>Cinema Studio Video 3.0, genre "drama", 1080p, 16:9.</span></div>
+      <div><b>Other shots</b><span>Seedance 2.5, t2v, 1080p, 16:9, audio off. Use draft mode at 480p to test, then finalize.</span></div>
+      <div><b>Voiceover</b><span>Eleven v4. A warm, authoritative Nigerian-English voice from the presets, or a cloned voice element.</span></div>
+      <div><b>Music</b><span>ElevenLabs Music v2.5, 60s, instrumental.</span></div>
+      <div><b>Your balance</b><span>546 credits on Plus. Check each model's price in the app before the final renders.</span></div>
+      <div><b>Before you start</b><span>Screenshot the SOS screen and the command map from the app. Use them as start images for shots 3 and 5.</span></div>
+    </div>
+    <h3>Shot list with ready-to-paste prompts</h3>
+    <div id="shots"></div>
+    <h3>Voiceover script for Ad 2 (Eleven v4)</h3>
+    <div class="shot"><header><h4>Full VO, about 140 words</h4><button class="copy" data-c="vo">Copy</button></header><pre id="vo"></pre><p class="meta">Delivery: slow and steady for the first half, then firmer from "Five days later". Leave a 2-second gap after "no one came".</p></div>
+    <h3>Music (ElevenLabs Music v2.5)</h3>
+    <div class="shot"><header><h4>Score, 60s, instrumental</h4><button class="copy" data-c="mu">Copy</button></header><pre id="mu"></pre></div>
+  </div>
+</section>
+
+<section class="band" id="rules" style="background:var(--rl)">
+  <div class="wrap">
+    <h2>Rules for both ads</h2>
+    <p>These rules protect the pitch. One misstep here could get the ad pulled, or turn a governor against you.</p>
+    <ul class="keys">
+      <li>Never show attackers, weapons fired or bodies. Show the threat only as distant glow, engines and fear.</li>
+      <li>No ethnic or religious markers on anyone, victims included. The app serves every community.</li>
+      <li>No real officials, real uniforms, badges or force logos. Use plain dark uniforms and add any "State Police" text in the edit.</li>
+      <li>Attribute the facts: "survivors say", and "72–106" as a range. Re-check the toll before release.</li>
+      <li>Don't promise outcomes like "would have saved lives". Sell speed, visibility and proof instead.</li>
+      <li>Get sign-off before using any family's story or real footage from Barkin Ladi.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const mg = [
+    ["p","0:00–0:04","Black screen. A phone vibrates once, the screen lights, then fades. Wind and a distant dog.","11:04 PM",""],
+    ["p","0:04–0:09","A map of Nigeria pushes into Plateau State, and a red pin pulses over Barkin Ladi.","Barkin Ladi, Plateau State · 3 December 2026","On the night of December third, the calls for help began in Barkin Ladi."],
+    ["p","0:09–0:15","The clock band fills red from 11 p.m. to 5 a.m. as an hour counter races. The band holds and shakes slightly.","About 6 hours","Survivors say the attack ran from eleven at night until five in the morning."],
+    ["p","0:15–0:20","Silence. Two figures slam in, one after the other, then dissolve to a single line.","72–106 lives lost · 1,000+ homes, churches and barns burned → \"Too many calls for help went unanswered.\"","And no one came."],
+    ["l","0:20–0:25","Hard cut to full green. A document seal stamps in, and Nigeria's 36 states light up one by one.","8 December 2026 · State police is law","Five days later, Nigeria changed the law. Every state can now build its own police."],
+    ["l","0:25–0:29","The Guard Naija shield builds from a single green line, and the clock band returns empty below it.","New officers take time. The system they need can start today.","New officers take time. The system they need can start today."],
+    ["s","0:29–0:34","A phone close-up: a thumb taps the red SOS button, rings pulse out, and the GPS pin locks onto the village.","One tap · exact location · anonymous if needed","One tap. Exact location. Anonymous if they need it."],
+    ["s","0:34–0:39","Reports stack in a feed. AI scores each one, and the village attack shoots to the top in red as Critical.","AI triage: critical first","AI triage puts a village under attack ahead of everything else."],
+    ["s","0:39–0:44","A command map of Plateau with live pins. Police, Army and vigilance icons share one view, and the nearest unit's route draws to the pin.","One live map · nearest unit dispatched","Police, Army and state security see one live map, and the nearest unit moves."],
+    ["s","0:44–0:48","The phone loses all bars, the report waits in a queue, the bars return and it sends. Neighbouring phones light up with an alert.","Works on low-cost phones and weak signal · alerts warn neighbours","It works on low-cost phones, on weak signal, and it warns neighbours before danger reaches them."],
+    ["s","0:48–0:53","The green bar answers the red band on the same clock: minutes against hours. A response-time chart drops month on month.","Every report timestamped · every response measured","Every response is timed, so you can show citizens, in numbers, that your new police force works."],
+    ["c","0:53–0:57","Three blocks snap in side by side.","90-day pilot · Barkin Ladi first · then all of Plateau","Start in Barkin Ladi. Ninety days. Then the whole state."],
+    ["c","0:57–1:00","Logo lockup on night black, with the red button below.","Guard Naija · Every village, one tap from help · Request a briefing","Guard Naija. Be the state that got it right from day one."]
+  ];
+  document.querySelector('#mg tbody').innerHTML = mg.map(r =>
+    `<tr class="${r[0]}"><td class="tc" data-l="Time">${esc(r[1])}</td><td data-l="Picture">${esc(r[2])}</td><td class="os" data-l="On screen">${esc(r[3])}</td><td class="vo" data-l="Voiceover">${esc(r[4]||'(music and SFX only)')}</td></tr>`).join('');
+
+  const cuts = [
+    ["30s","0:00–0:09 (cut), 0:09–0:20, 0:20–0:25, 0:29–0:44 (fast), 0:48–1:00","Briefing openers, LinkedIn, X and YouTube pre-roll aimed at Abuja and Jos audiences"],
+    ["15s","Clock band (0:09–0:15) → law card → SOS tap → minutes vs hours → logo","Instagram, Facebook and WhatsApp Status: \"6 hours. Or minutes. Guard Naija.\""],
+    ["Silent 9:16","Same as the 60s, with every VO line as large captions","Phones in meetings, where sound is usually off"]
+  ];
+  document.querySelector('#cuts tbody').innerHTML = cuts.map(r => `<tr><td class="tc" data-l="Cut">${esc(r[0])}</td><td data-l="Beats">${esc(r[1])}</td><td data-l="Use">${esc(r[2])}</td></tr>`).join('');
+
+  const style = "Photoreal cinematic, 35mm anamorphic, shallow depth of field, naturalistic Nigerian faces and skin tones, subtle film grain, no text, no logos, no insignia, no weapons visible, no violence on screen.";
+  const shots = [
+    ["1","Establishing: the village at night","0:00–0:05","Cinema Studio 3.0 · drama · 5s",`Slow aerial drift over a quiet rural village in the rocky highlands of Plateau State, Nigeria, at night. Mud-brick and zinc-roof homes, granite boulders, a single kerosene lamp glowing in one window, moonlight on the hills. Far on the horizon, a faint orange glow. Still, tense, silent. ${style}`],
+    ["2","She wakes","0:05–0:10","Cinema Studio 3.0 · drama · 5s",`Interior of a simple village bedroom at night. A Nigerian woman in her mid-twenties wakes suddenly, sits up, listening. Distant dogs barking. She turns toward a small window where a faint orange glow flickers far away on the hillside. Her face shows fear, held breath. Low warm lamplight, deep shadows. ${style}`],
+    ["3","SOS tap (use app screenshot as start image)","0:10–0:14","Seedance 2.5 · omni_reference · 4s",`Extreme close-up of a budget Android smartphone in a woman's trembling hand in a dark room. Her thumb presses a large red SOS button on a green-themed safety app; the screen's glow lights her face from below. Pulsing red rings spread from the button. Macro detail, shallow depth of field. ${style}`],
+    ["4","Command room lights up","0:14–0:20","Cinema Studio 3.0 · drama · 6s",`A modern Nigerian state police operations room at night. Officers in plain dark-navy uniforms with no badges at desks of monitors. A large wall screen shows a dark map of hills with one red point pulsing. A female duty officer leans in, points at the screen and speaks into a headset, urgent but controlled. Cool blue screen light, green accents. ${style}`],
+    ["5","The map (use command-map screenshot as start image)","0:20–0:25","Seedance 2.5 · omni_reference · 5s",`Slow push-in on a large wall display showing a live incident map of Plateau State. Many green pins; one red pin flashes as Critical. A glowing route line draws from a nearby unit icon to the red pin. Clean UI glow reflected on the glass. ${style}`],
+    ["6","Rolling out","0:25–0:31","Seedance 2.5 · t2v · 6s",`Night. Three plain dark police pickup trucks with blue and red light bars pull out from a compound onto a red laterite road, headlights cutting through dust, the camera tracking low beside the wheels. Purposeful, fast, controlled. No markings or text on the vehicles. ${style}`],
+    ["7","Neighbours warned","0:31–0:37","Seedance 2.5 · t2v · 6s",`Montage inside three different village homes at night: phones on wooden tables light up and buzz at the same moment. An elderly man reads his phone, then wakes his family. A mother lifts a sleeping child. Families walk together calmly along a dark path toward a lit community hall. Quiet, urgent, dignified. ${style}`],
+    ["8","Dawn arrives, and so does help","0:37–0:45","Cinema Studio 3.0 · drama · 8s",`Dawn breaking over the Plateau highlands, mist in the valleys, golden light. The police trucks pull into the village square. Officers step out; community elders walk forward to meet them. The young woman from the opening stands holding her phone, exhaling in relief as an officer nods to her. Hopeful and restrained, not triumphant. ${style}`],
+    ["9","Community, morning after","0:45–0:50","Seedance 2.5 · t2v · 5s",`Morning in the village. Children walk to school past a parked police truck. A young officer shows an elderly woman how to use a safety app on her phone, and she smiles. Warm, natural light, documentary feel. ${style}`],
+    ["10","End card","0:50–1:00","From Ad 1 · motion graphic","Reuse Ad 1 beats 0:48–1:00: minutes-against-hours bar, 90-day pilot, logo lockup. Keeps both ads one campaign."]
+  ];
+  document.getElementById('shots').innerHTML = shots.map((s,i) =>
+    `<article class="shot"><header><h4>Shot ${esc(s[0])}: ${esc(s[1])}</h4><span class="tag">${esc(s[2])}</span><span class="tag">${esc(s[3])}</span>${i<9?`<button class="copy" data-c="sh${i}">Copy prompt</button>`:''}</header><pre id="sh${i}">${esc(s[4])}</pre></article>`).join('');
+
+  document.getElementById('vo').textContent =
+`(0:03) On the night of December third, families in Barkin Ladi called for help.
+(0:09) Survivors say the attack lasted six hours.
+(0:13) And no one came.
+(0:16) [pause]
+(0:18) Five days later, Nigeria changed the law. Every state can now build its own police.
+(0:24) But a police force is only as fast as the information it gets.
+(0:29) Guard Naija. One tap sends an SOS with exact location, straight to command.
+(0:35) AI puts the most urgent call first. Police, Army and state security see one live map, and the nearest unit moves.
+(0:42) Neighbours are warned. It works on any phone, on any signal.
+(0:47) And every response is timed, so you can prove to your citizens that your police force works.
+(0:53) Ninety days. Barkin Ladi first.
+(0:56) Guard Naija. Every village, one tap from help.`;
+
+  document.getElementById('mu').textContent =
+`Cinematic instrumental score, 60 seconds. 0–15s: near silence, low sub-bass drone, distant wind, a single sparse kalimba note. 15–20s: complete silence. 20–45s: a Nigerian talking drum pulse enters with low strings, building steadily with purpose and resolve. 45–60s: warm strings and soft brass swell into a hopeful, dignified resolution, ending on one sustained chord. Restrained, not bombastic; documentary tone.`;
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.copy'); if (!b) return;
+    const t = document.getElementById(b.dataset.c).textContent;
+    const done = ok => { const o = b.textContent; b.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(() => b.textContent = o, 1600); };
+    try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (_) { done(false); }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard Naija Government Pitch</title>
+<meta name="claude:search" content="A one-page advertisement pitching the Guard Naija citizen-safety reporting app to Nigerian state and federal government. It recounts the December 2026 Barkin Ladi attacks over a night-time timeline, ties the app to the newly signed state police amendment, and maps each response gap to an app feature. Green and night-black poster styling with a pilot proposal and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sober: a public-safety pitch written in the shadow of a massacre; respectful, factual, confident
+   IDEA a government briefing poster: the night of the attack as a clock band, then the fix
+   PICTURE a 6-hour night band (11 p.m.–5 a.m.) with the minutes Guard Naija is built to work in, drawn on the same scale
+   COLOUR night #0b1712 ground for the hero, Nigeria green #008751 dominant, SOS red #dc2626 accent, white
+   TYPE Archivo 800 display + Inter text
+   LAYOUT hero: headline across the top, timeline full width beneath; then bands: facts, the moment, gaps→features, the win, the ask */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08110d);--ink:light-dark(#111827,#eef4f0);--soft:light-dark(#4b5563,#a9b8af);--g:#008751;--gd:#006b40;--gl:light-dark(#e6f4ee,#0f2a1e);--red:#dc2626;--night:#0b1712;--rule:light-dark(#e5e7eb,#1f3329)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:18px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+.hero{background:var(--night);color:#eef4f0}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px Archivo,sans-serif;margin-bottom:28px}
+.brand svg{flex:none}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:#c4d3ca;margin-top:18px;max-width:62ch}
+.hero h1 span{color:#ff6b6b}
+.fig{position:relative;height:262px;margin-top:30px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:#c4d3ca}
+.fig .big{font:700 15px Archivo,sans-serif;fill:#fff}
+.note{font-size:13px;color:#8fa498;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin:26px 0 22px}
+.stat{background:var(--bg);padding:20px}
+.stat b{display:block;font:800 clamp(30px,3.6vw,42px)/1 Archivo,sans-serif;color:var(--red);white-space:nowrap;margin-bottom:8px}
+.stat span{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.quote{border-left:4px solid var(--red);padding:4px 0 4px 18px;font-size:18px;margin:0 0 16px}
+.quote small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.moment{background:var(--g);color:#fff}
+.moment p{color:#e6f4ee}
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.law div{background:rgba(0,0,0,.16);border-radius:14px;padding:18px}
+.law b{display:block;font:700 17px Archivo,sans-serif;margin-bottom:4px;color:#fff}
+.law span{font-size:15px;color:#d5ece1}
+.big-line{font:800 clamp(24px,3vw,34px)/1.15 Archivo,sans-serif;color:#fff;margin-top:26px;max-width:30ch;text-wrap:balance}
+.gaps{display:grid;gap:12px;margin-top:10px}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr);align-items:stretch;gap:0;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.gap .p{padding:16px 18px;background:light-dark(#fef2f2,#2a1212)}
+.gap .p small{display:block;font-size:13px;color:var(--red);font-weight:600;margin-bottom:4px}
+.gap .arrow{display:grid;place-items:center;background:light-dark(#f9fafb,#0e1a14);color:var(--g);font-size:22px}
+.gap .s{padding:16px 18px;background:var(--gl)}
+.gap .s small{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--g);font-weight:600;margin-bottom:4px}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.live{background:var(--g);color:#fff}
+.build{background:light-dark(#fef3c7,#3a2d06);color:light-dark(#92400e,#fcd34d)}
+.gap p{margin:0;font-size:15px}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:8px}
+.win{border-top:3px solid var(--g);padding-top:14px}
+.win p{font-size:15px;color:var(--soft)}
+.ask{background:var(--night);color:#eef4f0}
+.ask p{color:#c4d3ca}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.plan div{border:1px solid #1f3a2c;border-radius:14px;padding:18px;background:#0f2219}
+.plan b{display:block;font:800 26px Archivo,sans-serif;color:#4ade80;margin-bottom:4px;white-space:nowrap}
+.plan span{font-size:15px;color:#c4d3ca}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--red);color:#fff;font:700 17px Archivo,sans-serif;text-decoration:none}
+.closer{font:800 clamp(26px,3.4vw,40px)/1.1 Archivo,sans-serif;color:#fff;margin:30px 0 20px;max-width:24ch;text-wrap:balance}
+.src{font-size:13px;color:var(--soft)}
+.src ol{padding-left:20px;margin:8px 0 0}
+.src li{margin-bottom:4px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.gap{grid-template-columns:minmax(0,1fr)}.gap .arrow{height:30px;transform:rotate(90deg)}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.2s ease-out infinite;transform-origin:center;transform-box:fill-box}@keyframes p{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8-5.6 14.4-13 17C7.6 30.4 2 24 2 16V6z" fill="#008751"/><path d="M15 1v32C7.6 30.4 2 24 2 16V6z" fill="#00a862"/><path d="m9 17 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Guard Naija
+    </div>
+    <h1>Barkin Ladi burned from 11 p.m. to 5 a.m.<br><span>Plateau's new police must never be six hours away.</span></h1>
+    <p class="lede">On 8 December the President signed the state police amendment. Officers will take time to recruit. The nervous system they will need, a live line from every village to the nearest responder, can be in place first.</p>
+    <div class="fig" id="night" role="img" aria-label="Timeline of one night from 11 p.m. to 5 a.m. The attack in Barkin Ladi reportedly ran the whole six hours. Guard Naija's report, triage and command-map steps fit within the first minutes."><svg></svg></div>
+    <p class="note">Attack window as described by former Governor Jonah Jang. Guard Naija steps show what the app is built to do, not a claim about what would have happened.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What happened on the Plateau, 3 to 6 December</h2>
+    <div class="stats">
+      <div class="stat"><b>72–106</b><span>people killed across Barkin Ladi LGA. Counts differ by source and are still being revised.</span></div>
+      <div class="stat"><b>1,000+</b><span>houses, churches and food barns burned, according to local leaders.</span></div>
+      <div class="stat"><b>~6 hrs</b><span>a single night's attack, reportedly with no security reaction.</span></div>
+      <div class="stat"><b>3 days</b><span>of raids on village after village in one LGA.</span></div>
+    </div>
+    <div class="two">
+      <div>
+        <p class="quote">Survivors say no security personnel came. Nearby forces reportedly said they lacked fuel and mobilisation to move.<small>Survivor accounts reported by AP and the Washington Post</small></p>
+        <p class="quote">The Governor blamed the redeployment of security personnel to Kwara for leaving a gap the attackers exploited, and said the structures on the ground need to be "re-energized."<small>Governor Caleb Mutfwang, 7 December</small></p>
+      </div>
+      <div>
+        <p>Two soldiers of Operation Enduring Peace died answering distress calls. The Army has since moved two more battalions into the state, and the President has ordered a full investigation. Amnesty International is calling for prompt, independent and transparent inquiries.</p>
+        <p>The grief did not fall on one community alone: a herders' group says about 40 Fulani were also killed in the violence. Any tool the state adopts has to protect every village equally, and be seen to.</p>
+        <p><strong>The common thread is information:</strong> calls for help that went nowhere, commanders who could not see where the danger was, and no record the public could trust afterward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band moment">
+  <div class="wrap">
+    <h2>The law changed this week. The first test is already here.</h2>
+    <p>The Constitution (Sixth Alteration) Act moves policing onto the Concurrent List. It passed all 36 State Houses of Assembly without a single vote against.</p>
+    <div class="law">
+      <div><b>States may now build their own police</b><span>Alongside the Federal Police Service, not in place of it.</span></div>
+      <div><b>Federal police remain the default</b><span>Until each State Police Service is lawfully set up and certified operational.</span></div>
+      <div><b>The rulebook is being written now</b><span>The Attorney-General has 14 days to send a National Policing Bill to the Assembly.</span></div>
+    </div>
+    <p class="big-line">The states that show working systems early will set the standard for every state that follows. Guard Naija can be that system on day one.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Every gap from that night, matched to a tool</h2>
+    <p style="color:var(--soft)">Status shown honestly: <span class="chip live">Live</span> works in the app today. <span class="chip build">In build</span> is on the current roadmap.</p>
+    <div class="gaps" id="gaps"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--gl)">
+  <div class="wrap">
+    <h2>What the government gets</h2>
+    <div class="wins">
+      <div class="win"><h3>Proof, not promises</h3><p>Every report carries a timestamp from submission to resolution. The State can publish average response times and show them falling month after month.</p></div>
+      <div class="win"><h3>A force that is seen to serve everyone</h3><p>Reports come from any phone, in any community, anonymously if needed. One map, one standard, with the record to prove it.</p></div>
+      <div class="win"><h3>The first state police with a digital spine</h3><p>Plateau can be the state other governors visit to see state policing done right, from the first week of the new law.</p></div>
+      <div class="win"><h3>Built in Nigeria, for Nigerian networks</h3><p>Designed for low-cost Android phones and weak signal, with Nigerian categories: banditry, kidnapping, civil unrest, police harassment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ask">
+  <div class="wrap">
+    <h2 style="color:#fff">The proposal: a 90-day pilot in Barkin Ladi</h2>
+    <p>Start where the need is most urgent, alongside the battalions now deployed there, then scale statewide as the State Police Service stands up.</p>
+    <div class="plan">
+      <div><b>Days 1–30</b><span>Set up command dashboards for police, Army liaison and vigilance groups. Onboard community leaders and train residents to report.</span></div>
+      <div><b>Days 31–60</b><span>Go live across Barkin Ladi wards. Track every report from first tap to resolution, and publish a weekly public safety summary.</span></div>
+      <div><b>Days 61–90</b><span>Deliver an evaluation: response times, coverage, lessons learned. Present the statewide rollout plan with the new State Police Service.</span></div>
+    </div>
+    <p class="closer">Plateau's next distress call should reach someone who can act.</p>
+    <a class="cta" href="#night">Request a briefing with the Guard Naija team</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap src">
+    <strong>Sources.</strong> Casualty figures vary by source and may change. Claims by officials and community groups are attributed, not independently confirmed.
+    <ol>
+      <li><a href="https://www.amnesty.org/en/latest/news/2026/12/nigeria-plateau-killings/">Amnesty International: Nigeria, Plateau State killings</a></li>
+      <li><a href="https://abcnews.com/International/wireStory/survivors-nigerias-plateau-attacks-soldiers-failed-gunmen-killed-138758813">AP via ABC News: Survivors say soldiers failed to help</a></li>
+      <li><a href="https://www.zikoko.com/citizen/nearly-100-killed-plateau-attacks-december-2026/">Zikoko: Nearly 100 killed, 3–6 December</a></li>
+      <li><a href="https://withinnigeria.com/2026/12/07/barkin-ladi-killings-army-sends-more-troops-armaments-to-plateau-vows-to-go-after-attackers-sponsors">WithinNigeria: Army sends more troops to Plateau</a></li>
+      <li><a href="https://www.channelstv.com/2026/12/07/video-plateau-incident-is-a-setback-were-recovering-from-it-mutfwang-says-after-visit-to-tinubu/">Channels TV: Mutfwang after visiting the President</a></li>
+      <li><a href="https://ng.headtopics.com/news/plateau-governor-blames-security-withdrawal-to-kwara-for-90573714">Governor blames security withdrawal to Kwara</a></li>
+      <li><a href="https://www.channelstv.com/2026/12/08/breaking-tinubu-signs-state-police-bill-into-law/">Channels TV: Tinubu signs state police bill into law</a></li>
+      <li><a href="https://von.gov.ng/president-tinubu-signs-state-police-bill-into-law/">Voice of Nigeria: State police bill signed</a></li>
+    </ol>
+  </div>
+</footer>
+
+<script>
+{
+  const gaps = [
+    ["Calls for help went nowhere", "One-tap SOS and geotagged reports", "live", "A resident taps once. The report lands on the agency dashboard with exact GPS coordinates, severity and time."],
+    ["Commanders could not see the danger", "Live incident map and command dashboard", "live", "Police, Army liaison and state security see every active report on one map, updated in real time."],
+    ["Too many alerts, too little time", "AI triage", "live", "Each report is read and scored for severity, so a village under attack rises above a traffic complaint."],
+    ["People fear being identified", "Anonymous reporting", "live", "Witnesses can report without their names, which matters in communities where speaking up carries risk."],
+    ["No record anyone could trust", "Tracked status from report to resolution", "live", "Submitted, verified, in progress, resolved. Every step is timestamped, giving a record for any inquiry."],
+    ["Weak signal in rural wards", "Offline queue for low-end phones", "build", "Reports saved on the phone and sent the moment signal returns, on a lightweight Android app."],
+    ["Warnings reach people too late", "Push alerts to nearby residents", "build", "When a critical incident is verified, residents nearby are warned to move or shelter."],
+    ["Evidence lost after the fact", "Photo and voice evidence upload", "build", "Pictures and voice notes attached to reports and stored securely for investigators."]
+  ];
+  const tag = {live:'<span class="chip live">Live</span>', build:'<span class="chip build">In build</span>'};
+  document.getElementById('gaps').innerHTML = gaps.map(g =>
+    `<div class="gap"><div class="p"><small>The gap</small><p>${g[0]}</p></div><div class="arrow" aria-hidden="true">→</div><div class="s"><small>${g[1]} ${tag[g[2]]}</small><p>${g[3]}</p></div></div>`
+  ).join('');
+
+  const box = document.getElementById('night');
+  const s = box.querySelector('svg');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, L = 8, R = W - 8, narrow = W < 560;
+    const x = m => L + (R - L) * m / 360;
+    const y0 = 40, bh = 46, y1 = 186;
+    const hours = ['11 p.m.','12 a.m.','1 a.m.','2 a.m.','3 a.m.','4 a.m.','5 a.m.'];
+    let o = `<defs><linearGradient id="fire" x1="0" x2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient></defs>`;
+    o += `<text x="${L}" y="${y0-14}" class="big">The attack, as reported</text>`;
+    o += `<rect x="${L}" y="${y0}" width="${R-L}" height="${bh}" rx="8" fill="url(#fire)"/>`;
+    for (let i = 1; i < 6; i++) o += `<line x1="${x(i*60)}" x2="${x(i*60)}" y1="${y0}" y2="${y0+bh}" stroke="#0b1712" stroke-opacity=".35"/>`;
+    o += `<text x="${(L+R)/2}" y="${y0+bh/2+5}" text-anchor="middle" style="fill:#fff;font-weight:600">${narrow ? 'About 6 hours' : 'About 6 hours. Survivors say no help arrived.'}</text>`;
+    hours.forEach((h,i) => { if (narrow && i % 2) return; o += `<text x="${x(i*60)}" y="${y0+bh+20}" text-anchor="${i===0?'start':i===6?'end':'middle'}">${h}</text>`; });
+    o += `<text x="${L}" y="${y1-14}" class="big">Guard Naija, on the same clock</text>`;
+    o += `<rect x="${L}" y="${y1}" width="${R-L}" height="${bh}" rx="8" fill="#13261d" stroke="#1f3a2c"/>`;
+    const end = x(10);
+    o += `<rect x="${L}" y="${y1}" width="${Math.max(end-L,10)}" height="${bh}" rx="8" fill="#008751"/>`;
+    o += `<circle class="pulse" cx="${L+6}" cy="${y1+bh/2}" r="6" fill="#4ade80"/>`;
+    o += `<text x="${end+12}" y="${y1+bh/2+5}" style="fill:#eef4f0;font-weight:600">${narrow ? 'Report, triage, on the map: minutes' : 'Report → AI triage → on the command map: built to take minutes'}</text>`;
+    o += `<text x="${L}" y="${y1+bh+20}">${narrow ? 'Every report timestamped' : 'Every step timestamped, so response times can be measured and published'}</text>`;
+    s.innerHTML = o;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>
